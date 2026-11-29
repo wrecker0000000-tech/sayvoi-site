@@ -10,7 +10,8 @@ var D={
    ["/audio-speed/","⏩","Speed changer","تغيير السرعة","Slow down or speed up audio","أبطئ الصوت أو سرّعه"],
    ["/voice-recorder/","🎙️","Voice recorder","مسجّل الصوت","Record WAV or MP3 in your browser","سجّل صوتك بصيغة WAV أو MP3"],
    ["/pronunciation-trainer/","🎓","Pronunciation trainer","مدرّب النطق","Hear English sentences, record yourself and get a score","استمع لجمل إنجليزية وسجّل صوتك واحصل على تقييم"],
-   ["/vowel-visualizer/","👄","Vowel visualizer","مرئي الحروف المتحركة","See your vowels on a chart and practice them","شاهد حركاتك على خريطة وتدرّب عليها"]]},
+   ["/vowel-visualizer/","👄","Vowel visualizer","مرئي الحروف المتحركة","See your vowels on a chart and practice them","شاهد حركاتك على خريطة وتدرّب عليها"],
+   ["/call-recorder/","📞","Call recorder","مسجّل المكالمات","Record two people in different places","سجّل شخصين في مكانين مختلفين"]]},
   {id:"video",ic:"🎬",en:"Video",ar:"الفيديو",items:[
    ["/video-to-audio/","🎞️","Video to audio","فيديو إلى صوت","Extract the audio from video files","استخرج الصوت من ملفات الفيديو"],
    ["/script-video/","📽️","Script to video","من السكربت إلى فيديو","Turn a script into a slide video","حوّل السكربت إلى فيديو شرائح"]]},
@@ -30,7 +31,8 @@ var D={
    ["/transcript-checker/","📝","Transcript checker","مدقق التفريغ","Check transcripts and fix common mistakes","افحص التفريغات وأصلح الأخطاء الشائعة"],
    ["/subtitle-converter/","💬","Subtitle converter","محوّل الترجمة","Text, SRT and VTT subtitles in both directions","نص وترجمة SRT وVTT في الاتجاهين"],
    ["/colloquial-to-fusha/","📖","Colloquial to Fusha","العامية إلى الفصحى","Convert Egyptian Arabic to Standard Arabic","حوّل العامية المصرية إلى الفصحى"],
-   ["/qr-code/","🔳","QR Code Generator","إنشاء باركود QR","Make QR codes for links, WhatsApp and Wi-Fi","أنشئ باركود QR للروابط والواتساب والواي فاي"]]},
+   ["/qr-code/","🔳","QR Code Generator","إنشاء باركود QR","Make QR codes for links, WhatsApp and Wi-Fi","أنشئ باركود QR للروابط والواتساب والواي فاي"],
+   ["/dialogue-script/","🎭","Dialogue script studio","استوديو سكربت الحوار","Build, time and record conversation scripts","ابنِ سكربتات المحادثة ووقّتها وسجّلها"]]},
   {id:"docs",ic:"📄",en:"Documents",ar:"المستندات",items:[
    ["/sign-pdf/","✍️","Sign PDF","توقيع PDF","Sign a PDF with your own signature","وقّع ملف PDF بتوقيعك"],
   ["/word-to-pdf/","🔄","Word ⇄ PDF","Word ⇄ PDF","Convert Word to PDF and PDF to Word","حوّل Word إلى PDF وPDF إلى Word"],

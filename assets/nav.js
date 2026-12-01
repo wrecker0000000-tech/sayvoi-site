@@ -11,7 +11,6 @@ var D={
    ["/voice-recorder/","🎙️","Voice recorder","مسجّل الصوت","Record WAV or MP3 in your browser","سجّل صوتك بصيغة WAV أو MP3"],
    ["/pronunciation-trainer/","🎓","Pronunciation trainer","مدرّب النطق","Hear English sentences, record yourself and get a score","استمع لجمل إنجليزية وسجّل صوتك واحصل على تقييم"],
    ["/vowel-visualizer/","👄","Vowel visualizer","مرئي الحروف المتحركة","See your vowels on a chart and practice them","شاهد حركاتك على خريطة وتدرّب عليها"],
-   ["/spot-heal/","🩹","Audio spot healing","المعالجة الموضعية للصوت","Remove clicks, lip smacks and whistles","أزل النقرات ومصمصة الشفاه والصفير"],
    ["/call-recorder/","📞","Call recorder","مسجّل المكالمات","Record two people in different places","سجّل شخصين في مكانين مختلفين"]]},
   {id:"video",ic:"🎬",en:"Video",ar:"الفيديو",items:[
    ["/video-to-audio/","🎞️","Video to audio","فيديو إلى صوت","Extract the audio from video files","استخرج الصوت من ملفات الفيديو"],
@@ -23,6 +22,7 @@ var D={
    ["/mic-check/","🎙️","Mic & room check","فحص الميكروفون والغرفة","Test your mic, noise and echo in 30 seconds","اختبر الميكروفون والضوضاء والصدى في 30 ثانية"],
    ["/authenticity-check/","🕵️","Authenticity checker","فاحص أصالة التسجيلات","Detect fake WAV and duplicate recordings","اكشف ملفات WAV المزيفة والتسجيلات المكررة"],
    ["/mouth-sounds/","👄","Mouth sound checker","فاحص أصوات الفم","Find lip smacks and saliva clicks","اكشف مصمصة الشفاه وطقطقة الريق"],
+   ["/spot-heal/","🩹","Audio spot healing","المعالجة الموضعية للصوت","Remove clicks, lip smacks and whistles","أزل النقرات ومصمصة الشفاه والصفير"],
    ["/audio-renamer/","🏷️","Batch renamer","إعادة التسمية","Rename recordings from a ZIP","أعد تسمية تسجيلات كثيرة من ZIP"]]},
   {id:"text",ic:"📝",en:"Text & Data",ar:"النصوص والبيانات",items:[
    ["/speech-to-text/","🗣️","Speech to text","الصوت إلى نص","Transcribe audio in your browser","حوّل الصوت إلى نص داخل متصفحك"],

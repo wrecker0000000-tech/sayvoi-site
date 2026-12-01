@@ -11,6 +11,7 @@ var D={
    ["/voice-recorder/","🎙️","Voice recorder","مسجّل الصوت","Record WAV or MP3 in your browser","سجّل صوتك بصيغة WAV أو MP3"],
    ["/pronunciation-trainer/","🎓","Pronunciation trainer","مدرّب النطق","Hear English sentences, record yourself and get a score","استمع لجمل إنجليزية وسجّل صوتك واحصل على تقييم"],
    ["/vowel-visualizer/","👄","Vowel visualizer","مرئي الحروف المتحركة","See your vowels on a chart and practice them","شاهد حركاتك على خريطة وتدرّب عليها"],
+   ["/spot-heal/","🩹","Audio spot healing","المعالجة الموضعية للصوت","Remove clicks, lip smacks and whistles","أزل النقرات ومصمصة الشفاه والصفير"],
    ["/call-recorder/","📞","Call recorder","مسجّل المكالمات","Record two people in different places","سجّل شخصين في مكانين مختلفين"]]},
   {id:"video",ic:"🎬",en:"Video",ar:"الفيديو",items:[
    ["/video-to-audio/","🎞️","Video to audio","فيديو إلى صوت","Extract the audio from video files","استخرج الصوت من ملفات الفيديو"],

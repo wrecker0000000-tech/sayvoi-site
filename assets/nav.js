@@ -21,6 +21,7 @@ var D={
    ["/audio-duration/","⏱️","Audio duration","مدة الملفات","Total length of many files","مجموع مدة ملفات كثيرة"],
    ["/mic-check/","🎙️","Mic & room check","فحص الميكروفون والغرفة","Test your mic, noise and echo in 30 seconds","اختبر الميكروفون والضوضاء والصدى في 30 ثانية"],
    ["/authenticity-check/","🕵️","Authenticity checker","فاحص أصالة التسجيلات","Detect fake WAV and duplicate recordings","اكشف ملفات WAV المزيفة والتسجيلات المكررة"],
+   ["/mouth-sounds/","👄","Mouth sound checker","فاحص أصوات الفم","Find lip smacks and saliva clicks","اكشف مصمصة الشفاه وطقطقة الريق"],
    ["/audio-renamer/","🏷️","Batch renamer","إعادة التسمية","Rename recordings from a ZIP","أعد تسمية تسجيلات كثيرة من ZIP"]]},
   {id:"text",ic:"📝",en:"Text & Data",ar:"النصوص والبيانات",items:[
    ["/speech-to-text/","🗣️","Speech to text","الصوت إلى نص","Transcribe audio in your browser","حوّل الصوت إلى نص داخل متصفحك"],

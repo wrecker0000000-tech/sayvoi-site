@@ -25,9 +25,13 @@ nav.top.sv .sv-it:nth-child(3n) .sv-ic{background:#fff1e6}
 nav.top.sv .sv-tx{display:flex;flex-direction:column;min-width:0}
 nav.top.sv .sv-tx b{font-size:15px;line-height:1.4;color:var(--ink,#1b2240)}
 nav.top.sv .sv-tx small{font-size:12.5px;line-height:1.5;color:var(--muted,#5b6482)}
+nav.top.sv .sv-tg{display:none}
 @media (max-width:640px){
  nav.top.sv{gap:8px 10px}
- nav.top.sv .sv-row{order:3;flex-basis:100%;gap:6px}
+ nav.top.sv .sv-tg{display:inline-flex;align-items:center;gap:6px;order:1;font:inherit;font-size:14px;font-weight:700;padding:7px 14px;border:1px solid var(--line,#dfe3f0);border-radius:99px;background:rgba(255,255,255,.85);color:var(--ink,#1b2240);cursor:pointer}
+ nav.top.sv.sv-open .sv-tg{background:var(--grad,linear-gradient(135deg,#7c4dff,#2f80ed));color:#fff;border-color:transparent}
+ nav.top.sv .sv-row{display:none;order:3;flex-basis:100%;gap:6px}
+ nav.top.sv.sv-open .sv-row{display:flex}
  nav.top.sv .sv-btn,nav.top.sv a.sv-ln{font-size:13.5px;padding:6px 12px}
  nav.top.sv .sv-btn.on,nav.top.sv a.sv-ln.on{padding:6px 12px}
 }

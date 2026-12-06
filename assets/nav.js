@@ -49,7 +49,7 @@ var D={
    ["/images-to-pdf/","📑","Images to PDF","صور إلى PDF","Combine photos into one PDF","ادمج صورك في ملف PDF واحد"],
    ["/heic-to-jpg/","📱","HEIC to JPG","HEIC إلى JPG","Convert iPhone photos to JPG","حوّل صور الأيفون إلى JPG"]]}
  ],
- links:[["/articles/","Articles","المقالات"],["https://sayvoi.com/services/","Services","الخدمات"],["/about.html","About","عن الموقع"]]
+ links:[["/articles/","Articles","المقالات"],["https://sayvoi.com/services/","Services","الخدمات"],["https://sayvoi.com/about/","About","عن الموقع"]]
 };
 function lang(){return (document.documentElement.getAttribute("lang")||"ar").slice(0,2)==="en"?"en":"ar";}
 var CONV="https://convert.sayvoi.com",MAIN=location.hostname.replace(/^www\./,"")==="sayvoi.com";

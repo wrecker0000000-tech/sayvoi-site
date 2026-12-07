@@ -49,11 +49,15 @@ var D={
    ["/images-to-pdf/","📑","Images to PDF","صور إلى PDF","Combine photos into one PDF","ادمج صورك في ملف PDF واحد"],
    ["/heic-to-jpg/","📱","HEIC to JPG","HEIC إلى JPG","Convert iPhone photos to JPG","حوّل صور الأيفون إلى JPG"]]}
  ],
+ biz:{id:"biz",ic:"🤝",en:"Work with us",ar:"تعاون معنا",items:[
+  ["https://sayvoi.com/datasets/","🗂️","Request datasets","اطلب بيانات صوتية","Tell us the language, accent and hours you need","أخبرنا باللغة واللكنة وعدد الساعات"],
+  ["https://sayvoi.com/datasets/#req","🎧","Request a sample","اطلب عينة","Ask for a sample before you decide","اطلب عينة قبل أن تقرر"],
+  ["https://sayvoi.com/join/","🎤","Join as a speaker","انضم كمتحدث","Record for voice projects in your language","سجّل في مشاريع صوتية بلغتك"]]},
  links:[["/articles/","Articles","المقالات"],["https://sayvoi.com/services/","Services","الخدمات"],["https://sayvoi.com/about/","About","عن الموقع"]]
 };
 function lang(){return (document.documentElement.getAttribute("lang")||"ar").slice(0,2)==="en"?"en":"ar";}
 var CONV="https://convert.sayvoi.com",MAIN=location.hostname.replace(/^www\./,"")==="sayvoi.com";
-function href(h){if(!MAIN)return h;if(h==="https://sayvoi.com/services/")return "/services/";return h.charAt(0)==="/"&&h!=="/"?CONV+h:(h==="/"?CONV+"/":h);}
+function href(h){if(MAIN&&h.indexOf("https://sayvoi.com/")===0)return h.slice(18);if(!MAIN)return h;if(h==="https://sayvoi.com/services/")return "/services/";return h.charAt(0)==="/"&&h!=="/"?CONV+h:(h==="/"?CONV+"/":h);}
 function abs(h){try{var u=new URL(h,location.href);return u.origin+norm(u.pathname);}catch(e){return h;}}
 function norm(p){p=p.replace(/index\.html$/,"");if(p.length>1&&p.slice(-1)!=="/")p=p.replace(/\/$/,"");return p;}
 function here(){return norm(location.pathname);}
@@ -62,20 +66,22 @@ function inArticles(){return !MAIN&&/^\/articles\//.test(location.pathname);}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
 function build(L){
  var o='<a class="brand" href="/">'+(/^convert\./.test(location.hostname)?"Sayvoi Tools":"Sayvoi")+'</a><button type="button" class="sv-tg" aria-expanded="false"><span aria-hidden="true">☰</span> '+(L==="en"?"Menu":"القائمة")+'</button><div class="sv-row">';
- D.groups.forEach(function(g){
-  var on=g.items.some(function(i){return same(i[0]);});
+ function dd(g){var o="";
+  var on=g.items.some(function(i){return i[0].indexOf("#")<0&&same(i[0]);});
   o+='<div class="sv-dd"><button type="button" class="sv-btn'+(on?' on':'')+'" aria-haspopup="true" aria-expanded="false" data-g="'+g.id+'"><span class="sv-gi" aria-hidden="true">'+g.ic+'</span>'+esc(g[L])+'<svg class="sv-car" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
   o+='<div class="sv-pn" role="menu" hidden>';
   g.items.forEach(function(i){
-   var cur=same(i[0]);
+   var cur=i[0].indexOf("#")<0&&same(i[0]);
    o+='<a role="menuitem" class="sv-it'+(cur?' cur':'')+'" href="'+href(i[0])+'"'+(cur?' aria-current="page"':'')+'><span class="sv-ic" aria-hidden="true">'+i[1]+'</span><span class="sv-tx"><b>'+esc(L==="en"?i[2]:i[3])+'</b><small>'+esc(L==="en"?i[4]:i[5])+'</small></span></a>';
   });
   o+='</div></div>';
- });
+  return o;}
+ D.groups.forEach(function(g){o+=dd(g);});
  D.links.forEach(function(k){
   var cur=(k[0]==="/articles/"&&inArticles())||same(k[0]);
   o+='<a class="sv-ln'+(cur?' on':'')+'" href="'+href(k[0])+'">'+esc(L==="en"?k[1]:k[2])+'</a>';
  });
+ o+=dd(D.biz);
  return o+'</div>';
 }
 

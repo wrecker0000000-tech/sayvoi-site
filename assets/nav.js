@@ -52,6 +52,8 @@ var D={
  biz:{id:"biz",ic:"🤝",en:"Work with us",ar:"تعاون معنا",items:[
   ["https://sayvoi.com/datasets/","🗂️","Request datasets","اطلب بيانات صوتية","Tell us the language, accent and hours you need","أخبرنا باللغة واللكنة وعدد الساعات"],
   ["https://sayvoi.com/datasets/#req","🎧","Request a sample","اطلب عينة","Ask for a sample before you decide","اطلب عينة قبل أن تقرر"],
+  ["https://sayvoi.com/pilot/","🧪","Start a pilot","ابدأ مشروعًا تجريبيًا","Test our work on a small batch first","جرّب عملنا على دفعة صغيرة أولًا"],
+  ["https://sayvoi.com/partners/","🤝","Partner with us","شاركنا","Studios, data teams and freelancers","استوديوهات وفرق بيانات ومستقلون"],
   ["https://sayvoi.com/join/","🎤","Join as a speaker","انضم كمتحدث","Record for voice projects in your language","سجّل في مشاريع صوتية بلغتك"]]},
  links:[["/articles/","Articles","المقالات"],["https://sayvoi.com/services/","Services","الخدمات"],["https://sayvoi.com/about/","About","عن الموقع"]]
 };

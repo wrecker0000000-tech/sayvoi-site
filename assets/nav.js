@@ -61,7 +61,7 @@ function same(h){return abs(href(h))===location.origin+here();}
 function inArticles(){return !MAIN&&/^\/articles\//.test(location.pathname);}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
 function build(L){
- var o='<a class="brand" href="/">Sayvoi</a><button type="button" class="sv-tg" aria-expanded="false"><span aria-hidden="true">☰</span> '+(L==="en"?"Menu":"القائمة")+'</button><div class="sv-row">';
+ var o='<a class="brand" href="/">'+(/^convert\./.test(location.hostname)?"Sayvoi Tools":"Sayvoi")+'</a><button type="button" class="sv-tg" aria-expanded="false"><span aria-hidden="true">☰</span> '+(L==="en"?"Menu":"القائمة")+'</button><div class="sv-row">';
  D.groups.forEach(function(g){
   var on=g.items.some(function(i){return same(i[0]);});
   o+='<div class="sv-dd"><button type="button" class="sv-btn'+(on?' on':'')+'" aria-haspopup="true" aria-expanded="false" data-g="'+g.id+'"><span class="sv-gi" aria-hidden="true">'+g.ic+'</span>'+esc(g[L])+'<svg class="sv-car" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
@@ -78,6 +78,64 @@ function build(L){
  });
  return o+'</div>';
 }
+
+var isTools=/^convert\./.test(location.hostname);
+function nrm(t){return String(t||"").toLowerCase().replace(/[ً-ٰٟـ]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه");}
+function allItems(){var a=[];D.groups.forEach(function(g,gi){g.items.forEach(function(i){a.push({g:gi,i:i});});});return a;}
+var NEXTG={video:"audio",docs:"img",img:"docs",qc:"audio",text:"qc",audio:"qc"};
+function relatedFor(){
+ var cur=null,gi=-1,ii=-1;
+ D.groups.forEach(function(g,a){g.items.forEach(function(i,b){if(i[0]!=="/"&&same(i[0])){cur=i;gi=a;ii=b;}});});
+ if(!cur)return null;
+ var g=D.groups[gi],pool=[];
+ for(var k=1;k<g.items.length;k++)pool.push(g.items[(ii+k)%g.items.length]);
+ var og=null;D.groups.forEach(function(x){if(x.id===NEXTG[g.id])og=x;});
+ if(og)og.items.forEach(function(i){if(pool.length<4&&i[0]!=="/")pool.push(i);});
+ if(og&&pool.length<4)og.items.forEach(function(i){if(pool.length<4&&pool.indexOf(i)<0)pool.push(i);});
+ return pool.slice(0,4);
+}
+function renderRel(){
+ if(!isTools)return;
+ var old=document.querySelector("[data-sv-rel]");if(old)old.parentNode.removeChild(old);
+ var pool=relatedFor();if(!pool||!pool.length)return;
+ var L=lang(),sec=document.createElement("section");sec.className="sv-rel";sec.setAttribute("data-sv-rel","1");
+ var h='<h2>'+(L==="en"?"More free tools":"أدوات مجانية أخرى")+'</h2><div class="sv-rg">';
+ pool.forEach(function(i){h+='<a class="sv-rc" href="'+href(i[0])+'"><span class="sv-ic" aria-hidden="true">'+i[1]+'</span><span class="sv-tx"><b>'+esc(L==="en"?i[2]:i[3])+'</b><small>'+esc(L==="en"?i[4]:i[5])+'</small></span></a>';});
+ sec.innerHTML=h+'</div><p class="sv-ra"><a href="/">'+(L==="en"?"See all tools":"كل الأدوات")+'</a></p>';
+ var f=document.querySelector("footer");
+ if(f&&f.parentNode)f.parentNode.insertBefore(sec,f);else (document.querySelector(".wrap")||document.body).appendChild(sec);
+}
+function renderSearch(){
+ if(!isTools||here()!=="/")return;
+ var mt=document.querySelector(".mt");if(!mt)return;
+ var old=document.querySelector("[data-sv-sr]");if(old)old.parentNode.removeChild(old);
+ var L=lang(),box=document.createElement("div");box.className="sv-sr";box.setAttribute("data-sv-sr","1");
+ box.innerHTML='<label class="sv-sl"><span aria-hidden="true">🔍</span><input type="search" autocomplete="off" aria-label="'+(L==="en"?"Search tools":"ابحث في الأدوات")+'" placeholder="'+(L==="en"?"Search all tools: cut, noise, PDF, QR...":"ابحث في كل الأدوات: قص، ضوضاء، PDF، QR...")+'"></label><div class="sv-so" hidden></div>';
+ mt.parentNode.insertBefore(box,mt);
+ var inp=box.querySelector("input"),out=box.querySelector(".sv-so"),items=allItems();
+ function show(){
+  var q=nrm(inp.value).trim();if(!q){out.hidden=true;out.innerHTML="";return;}
+  var qs=q.split(/\s+/),res=[];
+  items.forEach(function(x){var i=x.i,hay=nrm(i[2]+" "+i[3]+" "+i[4]+" "+i[5]+" "+D.groups[x.g].en+" "+D.groups[x.g].ar+" "+i[0]);var ok=qs.every(function(w){return hay.indexOf(w)>-1;});if(ok){var t=nrm(i[2]+" "+i[3]);res.push({i:i,s:(t.indexOf(q)>-1?0:1)});}});
+  res.sort(function(a,b){return a.s-b.s;});res=res.slice(0,8);
+  if(!res.length){out.innerHTML='<p class="sv-no">'+(L==="en"?"No tool found. Try another word.":"لا توجد أداة بهذا الاسم. جرّب كلمة أخرى.")+'</p>';out.hidden=false;return;}
+  var h="";res.forEach(function(r){var i=r.i;h+='<a class="sv-sit" href="'+href(i[0])+'"><span class="sv-ic" aria-hidden="true">'+i[1]+'</span><span class="sv-tx"><b>'+esc(L==="en"?i[2]:i[3])+'</b><small>'+esc(L==="en"?i[4]:i[5])+'</small></span></a>';});
+  out.innerHTML=h;out.hidden=false;
+ }
+ inp.addEventListener("input",show);
+ inp.addEventListener("keydown",function(e){
+  var as=out.querySelectorAll("a");
+  if(e.key==="Enter"&&as.length){e.preventDefault();location.href=as[0].getAttribute("href");}
+  else if(e.key==="ArrowDown"&&as.length){e.preventDefault();as[0].focus();}
+  else if(e.key==="Escape"){inp.value="";show();}
+ });
+ out.addEventListener("keydown",function(e){
+  var as=Array.prototype.slice.call(out.querySelectorAll("a")),k=as.indexOf(document.activeElement);
+  if(e.key==="ArrowDown"){e.preventDefault();if(k<as.length-1)as[k+1].focus();}
+  else if(e.key==="ArrowUp"){e.preventDefault();if(k>0)as[k-1].focus();else inp.focus();}
+ });
+}
+function extras(){try{renderRel();renderSearch();}catch(e){}}
 var nav=null,keep=[],busy=false,openBtn=null,timer=null;
 function closeAll(){
  var b=nav&&nav.querySelectorAll(".sv-btn");if(!b)return;
@@ -122,7 +180,7 @@ function render(){
   nav.innerHTML=build(L);
   keep.forEach(function(x){nav.appendChild(x);});
   nav.setAttribute("data-sv",L+"|"+here());
-  wire();
+  wire();extras();
  }finally{setTimeout(function(){busy=false;},0);}
 }
 function ensure(){

@@ -3,7 +3,7 @@
 var D={
  groups:[
   {id:"audio",ic:"🎧",en:"Audio",ar:"الصوت",items:[
-   ["/","🔄","Converter","المحوّل","Convert between MP3, WAV, OGG, FLAC and M4A","حوّل بين MP3 وWAV وOGG وFLAC وM4A"],
+   ["/audio-converter/","🔄","Converter","المحوّل","Convert between MP3, WAV, OGG, FLAC and M4A","حوّل بين MP3 وWAV وOGG وFLAC وM4A"],
    ["/audio-cutter/","✂️","Audio cutter","قص الصوت","Trim and cut recordings","قصّ التسجيلات واقتطع أجزاء منها"],
    ["/audio-cleaner/","✨","Audio cleaner","منظّف الصوت","Reduce noise, trim silence, set volume","خفّف الضوضاء وأزل الصمت واضبط الصوت"],
    ["/audio-joiner/","🔗","Audio joiner","دمج الصوت","Join many audio files into one","ادمج ملفات صوتية كثيرة في ملف واحد"],
@@ -107,11 +107,11 @@ function renderRel(){
 }
 function renderSearch(){
  if(!isTools||here()!=="/")return;
- var mt=document.querySelector(".mt");if(!mt)return;
+ var slot=document.querySelector("[data-sv-slot]"),mt=slot||document.querySelector(".mt");if(!mt)return;
  var old=document.querySelector("[data-sv-sr]");if(old)old.parentNode.removeChild(old);
  var L=lang(),box=document.createElement("div");box.className="sv-sr";box.setAttribute("data-sv-sr","1");
  box.innerHTML='<label class="sv-sl"><span aria-hidden="true">🔍</span><input type="search" autocomplete="off" aria-label="'+(L==="en"?"Search tools":"ابحث في الأدوات")+'" placeholder="'+(L==="en"?"Search all tools: cut, noise, PDF, QR...":"ابحث في كل الأدوات: قص، ضوضاء، PDF، QR...")+'"></label><div class="sv-so" hidden></div>';
- mt.parentNode.insertBefore(box,mt);
+ if(slot)slot.appendChild(box);else mt.parentNode.insertBefore(box,mt);
  var inp=box.querySelector("input"),out=box.querySelector(".sv-so"),items=allItems();
  function show(){
   var q=nrm(inp.value).trim();if(!q){out.hidden=true;out.innerHTML="";return;}

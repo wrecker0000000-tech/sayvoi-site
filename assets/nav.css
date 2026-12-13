@@ -26,6 +26,14 @@ nav.top.sv .sv-tx{display:flex;flex-direction:column;min-width:0}
 nav.top.sv .sv-tx b{font-size:15px;line-height:1.4;color:var(--ink,#1b2240)}
 nav.top.sv .sv-tx small{font-size:12.5px;line-height:1.5;color:var(--muted,#5b6482)}
 nav.top.sv .sv-tg{display:none}
+@media (min-width:641px){
+ nav.top.sv{align-items:flex-start;gap:8px 12px}
+ nav.top.sv .brand{margin-inline-end:0;padding-top:2px}
+ nav.top.sv .sv-row{flex:1 1 0;min-width:0;gap:6px}
+ nav.top.sv button:not(.sv-btn):not(.sv-tg),nav.top.sv .lang{order:2;flex:none;margin-top:2px}
+ nav.top.sv .sv-btn,nav.top.sv a.sv-ln{padding:6px 10px;font-size:13.5px}
+ nav.top.sv .sv-btn.on,nav.top.sv a.sv-ln.on{padding:6px 10px}
+}
 @media (max-width:640px){
  nav.top.sv{gap:8px 10px}
  nav.top.sv .sv-tg{display:inline-flex;align-items:center;gap:6px;order:1;font:inherit;font-size:14px;font-weight:700;padding:7px 14px;border:1px solid var(--line,#dfe3f0);border-radius:99px;background:rgba(255,255,255,.85);color:var(--ink,#1b2240);cursor:pointer}

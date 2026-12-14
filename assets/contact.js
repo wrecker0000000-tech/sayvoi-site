@@ -19,16 +19,19 @@ var css=".svc-fab{position:fixed;bottom:18px;inset-inline-end:18px;z-index:900;f
 ".svc-t{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid #dfe3f0}"+
 ".svc-t b{font-size:16px}.svc-t a{font-size:13px}.svc-x{border:1px solid #dfe3f0;background:#fff;border-radius:99px;padding:5px 12px;cursor:pointer;font:inherit;font-size:14px}"+
 ".svc-d iframe{flex:1;width:100%;border:0}"+
-"@media (max-width:700px){.svc-fab.up{bottom:78px}}";
+"@media (max-width:700px){.svc-fab.up{bottom:78px}.svc-fab.lo{display:none}}";
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 var box=document.createElement("div");box.className="svc-fab";
 box.innerHTML='<div class="svc-p" hidden role="menu"><a class="svc-i" href="'+WA+'" target="_blank" rel="noopener"><span class="e">💬</span><span><b data-k="wa"></b><small data-k="waD"></small></span></a><button type="button" class="svc-i" data-o="1"><span class="e">✉️</span><span><b data-k="ms"></b><small data-k="msD"></small></span></button><div class="svc-h" data-k="hint"></div></div><button type="button" class="svc-b" aria-expanded="false"><span aria-hidden="true">💬</span><span data-k="fab"></span></button>';
 var m=document.createElement("div");m.className="svc-m";m.hidden=true;
 m.innerHTML='<div class="svc-d" role="dialog" aria-modal="true"><div class="svc-t"><b data-k="ttl"></b><span><a href="'+FORM+'" target="_blank" rel="noopener" data-k="open"></a> <button type="button" class="svc-x" data-k="close"></button></span></div><div class="svc-f" style="flex:1;display:flex"></div></div>';
 if(document.querySelector(".stk"))box.className+=" up";
+if(document.querySelector("iframe.frame"))box.className+=" lo";
 document.body.appendChild(box);document.body.appendChild(m);
 function L(){return (document.documentElement.getAttribute("lang")||"en").slice(0,2)==="ar"?"ar":"en";}
 function tx(){var t=T[L()];[].forEach.call(document.querySelectorAll(".svc-fab [data-k],.svc-m [data-k]"),function(e){e.textContent=t[e.getAttribute("data-k")];});}
+function hl(){var l=L();[].forEach.call(document.querySelectorAll("iframe.frame"),function(f){var u=f.getAttribute("src")||"";if(u.indexOf("docs.google.com/forms")<0)return;var n=u.replace(/[?&]hl=[a-z-]+/,"");n+=(n.indexOf("?")<0?"?":"&")+"hl="+l;n=n.replace("?&","?");if(n!==u)f.setAttribute("src",n);});}
+hl();new MutationObserver(function(){tx();hl();}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 tx();new MutationObserver(tx).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 var p=box.querySelector(".svc-p"),b=box.querySelector(".svc-b");
 function tg(v){p.hidden=!v;b.setAttribute("aria-expanded",v?"true":"false");}

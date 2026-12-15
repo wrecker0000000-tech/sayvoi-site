@@ -45,6 +45,17 @@ nav.top.sv .sv-tg{display:none}
 }
 @media (prefers-reduced-motion:reduce){nav.top.sv .sv-pn{animation:none}nav.top.sv .sv-car{transition:none}}
 
+/* tools mega menu */
+nav.top.sv .sv-mega{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 8px;padding:12px;align-content:start}
+nav.top.sv .sv-gp{margin:0 0 6px}
+nav.top.sv .sv-gh{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;color:var(--accent,#6a3df0);padding:6px 10px 4px}
+nav.top.sv .sv-mega .sv-it{padding:6px 10px;gap:10px}
+nav.top.sv .sv-mega .sv-ic{width:32px;height:32px;font-size:17px;border-radius:9px}
+nav.top.sv .sv-mega .sv-tx small{display:none}
+nav.top.sv .sv-mega .sv-tx b{font-size:14px}
+@media (max-width:900px){nav.top.sv .sv-mega{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){nav.top.sv .sv-mega{grid-template-columns:1fr}}
+
 /* related tools + search */
 .sv-rel{max-width:980px;margin:34px auto 0;padding:0 16px}
 .sv-rel h2{font-size:19px;margin:0 0 12px}

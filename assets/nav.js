@@ -78,7 +78,20 @@ function build(L){
   });
   o+='</div></div>';
   return o;}
- D.groups.forEach(function(g){o+=dd(g);});
+ (function(){
+  var on=D.groups.some(function(g){return g.items.some(function(i){return i[0].indexOf("#")<0&&same(i[0]);});});
+  o+='<div class="sv-dd"><button type="button" class="sv-btn'+(on?' on':'')+'" aria-haspopup="true" aria-expanded="false" data-g="tools"><span class="sv-gi" aria-hidden="true">🧰</span>'+(L==="en"?"Tools":"الأدوات")+'<svg class="sv-car" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="sv-pn sv-mega" role="menu" hidden>';
+  var ORD=["audio","qc","text","video","docs","img"],gs=D.groups.slice().sort(function(x,y){return ORD.indexOf(x.id)-ORD.indexOf(y.id);});
+  gs.forEach(function(g){
+   o+='<div class="sv-gp"><div class="sv-gh"><span aria-hidden="true">'+g.ic+'</span>'+esc(g[L])+'</div>';
+   g.items.forEach(function(i){
+    var cur=i[0].indexOf("#")<0&&same(i[0]);
+    o+='<a role="menuitem" class="sv-it'+(cur?' cur':'')+'" href="'+href(i[0])+'"'+(cur?' aria-current="page"':'')+'><span class="sv-ic" aria-hidden="true">'+i[1]+'</span><span class="sv-tx"><b>'+esc(L==="en"?i[2]:i[3])+'</b><small>'+esc(L==="en"?i[4]:i[5])+'</small></span></a>';
+   });
+   o+='</div>';
+  });
+  o+='</div></div>';
+ })();
  D.links.forEach(function(k){
   var cur=(k[0]==="/articles/"&&inArticles())||same(k[0]);
   o+='<a class="sv-ln'+(cur?' on':'')+'" href="'+href(k[0])+'">'+esc(L==="en"?k[1]:k[2])+'</a>';
@@ -152,7 +165,7 @@ function closeAll(){
 }
 function place(btn){
  var p=btn.nextElementSibling,r=btn.getBoundingClientRect(),vw=document.documentElement.clientWidth;
- var w=Math.min(380,vw-16);p.style.width=w+"px";
+ var w=Math.min(p.classList.contains("sv-mega")?940:380,vw-16);p.style.width=w+"px";
  var left=document.documentElement.dir==="rtl"?r.right-w:r.left;
  left=Math.max(8,Math.min(left,vw-w-8));
  p.style.left=left+"px";p.style.top=(r.bottom+8)+"px";
@@ -208,3 +221,10 @@ function init(){
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
+(function(){try{
+ if(location.hostname!=="convert.sayvoi.com"&&location.hostname!=="convert.localhost")return;
+ if(document.querySelector('meta[name="robots"][content*="noindex"]'))return;
+ if(/^\/(call|project)-recorder/.test(location.pathname))return;
+ var s=document.createElement("script");s.type="module";s.src="https://static.cloudflareinsights.com/beacon.min.js";
+ s.setAttribute("data-cf-beacon",'{"token": "493dd0f6b70b4b0eb5e9eb6c4d787c12"}');document.head.appendChild(s);
+}catch(e){}})();

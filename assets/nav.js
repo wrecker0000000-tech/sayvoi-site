@@ -210,7 +210,7 @@ function ensure(){
 }
 function init(){
  nav=document.querySelector("nav.top");if(!nav)return;
- nav.classList.add("sv");
+ nav.classList.add("sv");if(MAIN)nav.classList.add("sv-clean");
  render();
  new MutationObserver(function(){if(!busy)ensure();}).observe(document.documentElement,{attributes:true,attributeFilter:["lang","dir"]});
  new MutationObserver(function(){if(!busy)ensure();}).observe(nav,{childList:true});

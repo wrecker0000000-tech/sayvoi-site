@@ -19,10 +19,11 @@ var css=".svc-fab{position:fixed;bottom:18px;inset-inline-end:18px;z-index:900;f
 ".svc-t{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid #dfe3f0}"+
 ".svc-t b{font-size:16px}.svc-t a{font-size:13px}.svc-x{border:1px solid #dfe3f0;background:#fff;border-radius:99px;padding:5px 12px;cursor:pointer;font:inherit;font-size:14px}"+
 ".svc-d iframe{flex:1;width:100%;border:0}"+
+".svc-fab{transition:opacity .2s,transform .2s}.svc-fab.cp .svc-b{padding:13px}.svc-fab.cp .svc-b .lb{display:none}.svc-fab.hd{opacity:0;pointer-events:none;transform:translateY(8px)}.svc-i .e{display:grid;place-items:center;color:#6a3df0}"+
 "@media (max-width:700px){.svc-fab.up{bottom:78px}.svc-fab.lo{display:none}}";
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 var box=document.createElement("div");box.className="svc-fab";
-box.innerHTML='<div class="svc-p" hidden role="menu"><a class="svc-i" href="'+WA+'" target="_blank" rel="noopener"><span class="e">💬</span><span><b data-k="wa"></b><small data-k="waD"></small></span></a><button type="button" class="svc-i" data-o="1"><span class="e">✉️</span><span><b data-k="ms"></b><small data-k="msD"></small></span></button><div class="svc-h" data-k="hint"></div></div><button type="button" class="svc-b" aria-expanded="false"><span aria-hidden="true">💬</span><span data-k="fab"></span></button>';
+box.innerHTML='<div class="svc-p" hidden role="menu"><a class="svc-i" href="'+WA+'" target="_blank" rel="noopener"><span class="e"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-4.6A8 8 0 1 1 21 12z"/></svg></span><span><b data-k="wa"></b><small data-k="waD"></small></span></a><button type="button" class="svc-i" data-o="1"><span class="e"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span><b data-k="ms"></b><small data-k="msD"></small></span></button><div class="svc-h" data-k="hint"></div></div><button type="button" class="svc-b" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-4.6A8 8 0 1 1 21 12z"/></svg><span class="lb" data-k="fab"></span></button>';
 var m=document.createElement("div");m.className="svc-m";m.hidden=true;
 m.innerHTML='<div class="svc-d" role="dialog" aria-modal="true"><div class="svc-t"><b data-k="ttl"></b><span><a href="'+FORM+'" target="_blank" rel="noopener" data-k="open"></a> <button type="button" class="svc-x" data-k="close"></button></span></div><div class="svc-f" style="flex:1;display:flex"></div></div>';
 if(document.querySelector(".stk"))box.className+=" up";
@@ -36,6 +37,10 @@ tx();new MutationObserver(tx).observe(document.documentElement,{attributes:true,
 var p=box.querySelector(".svc-p"),b=box.querySelector(".svc-b");
 function tg(v){p.hidden=!v;b.setAttribute("aria-expanded",v?"true":"false");}
 b.addEventListener("click",function(e){e.stopPropagation();tg(p.hidden);});
+function lbl(){b.setAttribute("aria-label",T[L()].fab);}lbl();new MutationObserver(lbl).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+function cp(){if(!p.hidden)return;box.classList.toggle("cp",(window.pageYOffset||document.documentElement.scrollTop)>120);}
+window.addEventListener("scroll",cp,{passive:true});cp();
+var ft=document.querySelector("footer");if(ft&&"IntersectionObserver"in window){new IntersectionObserver(function(en){box.classList.toggle("hd",en[0].isIntersecting&&p.hidden);}).observe(ft);}
 document.addEventListener("click",function(e){if(!box.contains(e.target))tg(false);});
 function closeM(){m.hidden=true;}
 box.querySelector("[data-o]").addEventListener("click",function(){tg(false);var f=m.querySelector(".svc-f");if(!f.firstChild){var i=document.createElement("iframe");i.src=FORM+"?embedded=true";i.title="Contact form";i.loading="lazy";f.appendChild(i);}m.hidden=false;});
